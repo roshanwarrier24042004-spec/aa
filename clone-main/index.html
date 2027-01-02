@@ -2468,7 +2468,14 @@
             font-weight: 600;
             cursor: pointer;
         }
-        .home-content > .horizontal-scroll { padding-left: 18px; padding-right: 18px;   margin-right: 14px; }
+            .home-content > .horizontal-scroll {
+    width: calc(100% - 14px);
+    margin-right: 14px;
+    padding-left: 14px;
+    padding-right: 14px;
+    box-sizing: border-box;
+}
+      /*  .home-content > .horizontal-scroll { padding-left: 18px; padding-right: 18px;   margin-right: 14px; }*/
         @media (max-width: 360px) {
             .home-header { height: 88px; padding: 0 22px; }
             .home-wordmark { font-size: 33px; letter-spacing: 10px; }
