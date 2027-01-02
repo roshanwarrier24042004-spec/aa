@@ -286,7 +286,7 @@
             margin-top: 6px;
         }
 
-        /* Horizontal Scrollers */
+        /* Horizontal Scrollers 
         .horizontal-scroll {
             display: flex;
             overflow-x: auto;
@@ -298,7 +298,24 @@
         .horizontal-scroll::-webkit-scrollbar {
             display: none; 
         }
+*/
+        .horizontal-scroll {
+    display: flex;
+    overflow-x: auto;
+    padding: 0 14px 10px;
+    gap: 15px;
+    box-sizing: border-box;
+    scrollbar-width: none;
+}
 
+.horizontal-scroll::after {
+    content: "";
+    flex: 0 0 14px;
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+    display: none;
+}
         /* Courses Cards */
         .course-card {
             background-color: var(--card-bg);
