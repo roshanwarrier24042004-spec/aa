@@ -207,7 +207,7 @@
             right: 4px;
             color: var(--accent-purple);
             padding: 5px; 
-            font-size: 30px;
+            font-size: 27px;
         }
 
         /* Dashboard Area */
@@ -3226,7 +3226,7 @@
 
         <!-- Dashboard Section -->
         <h2 class="section-title">Dashboard</h2>
-        <div class="dashboard-grid">
+        <div class="dashboard-grid horizontal-scroll">
             <!-- 3D Flip Credits Card (Clicking body opens Credits Tracker, arrow flips card) -->
             <div class="dash-card-container" id="creditsCardContainer" onclick="openCreditsTracker()">
                 <div class="dash-card-flipper">
@@ -3760,7 +3760,32 @@
             slideSwap(host, academicsDetails, personalDetails, -1, 'flex');
         }
     }
+// Swipe navigation between Personal and Academics
+const profileHost = document.getElementById('profileHost');
 
+let touchStartX = 0;
+let touchStartY = 0;
+
+profileHost.addEventListener('touchstart', function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+profileHost.addEventListener('touchend', function(e) {
+    const touchEndX = e.changedTouches[0].screenX;
+    const touchEndY = e.changedTouches[0].screenY;
+
+    const diffX = touchEndX - touchStartX;
+    const diffY = touchEndY - touchStartY;
+
+    if (Math.abs(diffX) < 60 || Math.abs(diffX) < Math.abs(diffY)) return;
+
+    if (diffX < 0) {
+        switchTab('academics');
+    } else {
+        switchTab('personal');
+    }
+}, { passive: true });
     /* ---------- Hostel dashboard tabs ---------- */
     const HOSTEL_TABS = [
         ['home', 'hSubHome', 'hostelTabHome'],
