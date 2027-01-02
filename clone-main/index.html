@@ -2468,20 +2468,24 @@
             font-weight: 600;
             cursor: pointer;
         }
-            #homeContent .horizontal-scroll {
-    width: 100%;
-    max-width: calc(100% - 28px);
-    margin-left: 14px;
-    margin-right: 14px;
-    padding-left: 0;
-    padding-right: 0;
-    box-sizing: border-box;
+         #homeContent .horizontal-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    width: calc(100% - 28px);
+    margin: 0 14px;
+    padding: 0 0 10px 0;
+    gap: 15px;
     overflow-x: auto;
+    overflow-y: hidden;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
 }
 
-#homeContent .horizontal-scroll > .course-card {
-    flex-shrink: 0;
+#homeContent .horizontal-scroll::-webkit-scrollbar {
+    display: none;
 }
+
       /*  .home-content > .horizontal-scroll { padding-left: 18px; padding-right: 18px;   margin-right: 14px; }*/
         @media (max-width: 360px) {
             .home-header { height: 88px; padding: 0 22px; }
