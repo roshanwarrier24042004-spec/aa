@@ -2379,6 +2379,7 @@
             height: 58px;
             padding: 0 18px;
             background: var(--bg-dark);
+        }
       .home-wordmark {
     height: 35px;
     width: auto;
@@ -2468,15 +2469,16 @@
             font-weight: 600;
             cursor: pointer;
         }
-         #homeContent .horizontal-scroll {
+#homeContent .horizontal-scroll {
     display: flex;
     flex-wrap: nowrap;
-    width: calc(100% - 28px);
-    margin: 0 14px;
-    padding: 0 0 10px 0;
+    width: calc(100% - 28px) !important;
+    margin: 0 14px !important;
+    padding: 0 0 10px 0 !important;
     gap: 15px;
     overflow-x: auto;
     overflow-y: hidden;
+    overscroll-behavior-x: contain;
     box-sizing: border-box;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -2485,6 +2487,11 @@
 #homeContent .horizontal-scroll::-webkit-scrollbar {
     display: none;
 }
+
+#homeContent .horizontal-scroll > .course-card {
+    flex: 0 0 170px !important;
+}
+
 
       /*  .home-content > .horizontal-scroll { padding-left: 18px; padding-right: 18px;   margin-right: 14px; }*/
         @media (max-width: 360px) {
