@@ -3892,6 +3892,33 @@ profileHost.addEventListener('touchend', function(e) {
             document.getElementById(CATEGORY_TABS[curIdx][2]), document.getElementById(CATEGORY_TABS[newIdx][2]),
             newIdx > curIdx ? 1 : -1, 'grid');
     }
+    // Swipe navigation between Category tabs
+const catGridHost = document.getElementById('catGridHost');
+
+let catTouchStartX = 0;
+let catTouchStartY = 0;
+
+catGridHost.addEventListener('touchstart', function(e) {
+    catTouchStartX = e.changedTouches[0].screenX;
+    catTouchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+catGridHost.addEventListener('touchend', function(e) {
+    const diffX = e.changedTouches[0].screenX - catTouchStartX;
+    const diffY = e.changedTouches[0].screenY - catTouchStartY;
+
+    if (Math.abs(diffX) < 60 || Math.abs(diffX) < Math.abs(diffY)) return;
+
+    const curIdx = CATEGORY_TABS.findIndex(t =>
+        document.getElementById(t[1]).classList.contains('active')
+    );
+
+    const nextIdx = diffX < 0 ? curIdx + 1 : curIdx - 1;
+
+    if (nextIdx >= 0 && nextIdx < CATEGORY_TABS.length) {
+        switchCategorySubTab(CATEGORY_TABS[nextIdx][0]);
+    }
+}, { passive: true });
 
     /* ---------- Header band: lighter header appears once content scrolls under it ---------- */
     appEl.addEventListener('scroll', () => {
