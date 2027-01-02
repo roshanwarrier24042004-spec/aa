@@ -2468,12 +2468,19 @@
             font-weight: 600;
             cursor: pointer;
         }
-            .home-content > .horizontal-scroll {
-     width: calc(100% - 14px);
+            #homeContent .horizontal-scroll {
+    width: 100%;
+    max-width: calc(100% - 28px);
+    margin-left: 14px;
     margin-right: 14px;
-    padding: 0 14px 10px;
+    padding-left: 0;
+    padding-right: 0;
     box-sizing: border-box;
     overflow-x: auto;
+}
+
+#homeContent .horizontal-scroll > .course-card {
+    flex-shrink: 0;
 }
       /*  .home-content > .horizontal-scroll { padding-left: 18px; padding-right: 18px;   margin-right: 14px; }*/
         @media (max-width: 360px) {
